@@ -27,15 +27,14 @@ function homeRatioFromWidth(width: number): HomeRatio {
 }
 
 const skills = [
-  "Agentic AI",
-  "Harness Engineering",
-  "RAG Systems",
-  "Knowledge Graphs",
-  "Multimodal AI",
-  "Computer Vision",
-  "Model Evaluation",
-  "LangSmith",
-  "LLM Fine-tuning",
+  "Agents",
+  "Harness",
+  "Evals",
+  "Data Pipelines",
+  "Backend",
+  "Cloud Infra",
+  "Applied ML",
+  "UI/UX",
 ];
 
 const desktopHomeProjects = projects.filter((project) => !project.hidden);
@@ -149,18 +148,32 @@ export default function HomePage() {
                       </span>
                     </p>
 
-                    <p className="home-open-to-work">
-                      Open to startups, full-time roles and good ideas.
-                    </p>
+                    <a
+                      className="home-position"
+                      href="https://www.nightwave.ai"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <img
+                        className="home-position-logo"
+                        src="/nightwave-logo.png"
+                        alt=""
+                        width={20}
+                        height={18}
+                      />
+                      <span>
+                        Founding engineer at <strong>Nightwave</strong>
+                      </span>
+                    </a>
 
                     <p className="home-bio home-bio--profile">
-                      AI Systems Engineer building reliable AI systems with agents, eval loops,
-                      multimodal tools, and RAG pipelines. Working on{" "}
-                      <em>enhancing the harness for better AI behavior</em>.
+                      I work on AI products end to end: the agents, the evals, the data and cloud
+                      plumbing, and the interface people use. Lately I&apos;m digging into{" "}
+                      <em>the harness around the model</em>, where AI behavior really gets good.
                     </p>
 
                     <div className="home-skillset home-skillset--profile">
-                      <p className="home-skillset-heading">capabilities</p>
+                      <p className="home-skillset-heading">what I bring</p>
                       <div className="home-skill-tags">
                         {skills.map((skill) => (
                           <span key={skill} className="home-skill-tag">
@@ -207,11 +220,10 @@ export default function HomePage() {
               </nav>
 
               <div className="home-social-block home-social-block--desktop">
-                <p className="home-social-lead">
-                  To connect, talk, build or hire,
+                <p className="home-open-to-work">
+                  Open to startups, full-time roles and good ideas.
                 </p>
                 <div className="home-social-find">
-                  <p className="home-social-lead-tail">find me on</p>
                   <div className="home-social-row framer-section">
                     <LayoutIsland>
                       <Social />
@@ -225,13 +237,13 @@ export default function HomePage() {
                   <div className="home-center-zone">
                     <div className="home-center-top">
                       <p className="home-bio home-bio--center">
-                        AI Systems Engineer building reliable AI systems with agents, eval loops,
-                        multimodal tools, and RAG pipelines. Working on{" "}
-                        <em>enhancing the harness for better AI behavior</em>.
+                        I work on AI products end to end: the agents, the evals, the data and cloud
+                        plumbing, and the interface people use. Lately I&apos;m digging into{" "}
+                        <em>the harness around the model</em>, where AI behavior really gets good.
                       </p>
 
                       <div className="home-skillset home-skillset--center">
-                        <p className="home-skillset-heading">capabilities</p>
+                        <p className="home-skillset-heading">what I bring</p>
                         <div className="home-skill-tags">
                           {skills.map((skill) => (
                             <span key={skill} className="home-skill-tag">
@@ -402,6 +414,15 @@ export default function HomePage() {
                   </span>
                 </Link>
               </div>
+
+              {/* Desktop only: weather is a small footer item under the navigation cards */}
+              {homeRatio === "desktop" ? (
+                <div className="home-weather-block home-weather-block--rail">
+                  <div className="home-gif-wrap">
+                    <WeatherGif />
+                  </div>
+                </div>
+              ) : null}
             </aside>
 
             <div className="home-weather-block home-weather-block--mobile">
@@ -411,11 +432,10 @@ export default function HomePage() {
             </div>
 
             <div className="home-social-block home-social-block--mobile">
-              <p className="home-social-lead">
-                To connect, talk, build or hire,
+              <p className="home-open-to-work">
+                Open to startups, full-time roles and good ideas.
               </p>
               <div className="home-social-find">
-                <p className="home-social-lead-tail">find me on</p>
                 <div className="home-social-row framer-section">
                   <LayoutIsland>
                     <Social />

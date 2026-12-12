@@ -22,7 +22,8 @@ export type ProjectItem = {
   hue: number;
   role: string;
   timeline: string;
-  team: string;
+  /** One short line on what I personally built. */
+  contribution: string;
   skills: string[];
   overviewTitle: string;
   overview: string;
@@ -48,7 +49,7 @@ export const projectItems: ProjectItem[] = [
     hue: 198,
     role: "AI Engineer & Frontend Engineer",
     timeline: "36 hrs · Feb 2026",
-    team: "Nithin, Santhi, Swapnita, Shifa, Me",
+    contribution: "Built the agentic RAG and graph memory pipeline, plus the frontend.",
     skills: [
       "Computer Vision",
       "Agentic RAG System",
@@ -75,7 +76,7 @@ export const projectItems: ProjectItem[] = [
     hue: 38,
     role: "AI Engineer & Frontend",
     timeline: "Nov 15–16, 2025\n~20 hr",
-    team: "Santhi, Afaan, Mohneet, Me",
+    contribution: "Built the multi-agent scoring pipeline and the React dashboard.",
     skills: [
       "Knowledge Graph",
       "Neo4j",
@@ -111,7 +112,7 @@ export const projectItems: ProjectItem[] = [
     hue: 145,
     role: "AI Engineer",
     timeline: "Jun 2025",
-    team: "Nithin, Swapnita, Shifa, Me",
+    contribution: "Built the planning agent that turns requests into GCP tool calls.",
     skills: [
       "GCP",
       "Google ADK",
@@ -143,7 +144,7 @@ export const projectItems: ProjectItem[] = [
     hue: 168,
     role: "AI Engineer & Frontend",
     timeline: "Mar – Aug 2025",
-    team: "Nithin, Swapnita, Shifa, Me",
+    contribution: "Built the voice and chat agent, food agency search, and the frontend.",
     skills: [
       "Voice AI",
       "OpenAI Realtime",
@@ -176,7 +177,7 @@ export const projectItems: ProjectItem[] = [
     hue: 265,
     role: "ML Engineer",
     timeline: "Ongoing",
-    team: "Me",
+    contribution: "Built the RAG pipeline and its benchmark evaluation harness, solo.",
     skills: [
       "RAG",
       "ChromaDB",
@@ -208,7 +209,7 @@ export const projectItems: ProjectItem[] = [
     hue: 52,
     role: "ML Engineer",
     timeline: "Feb 2026 · May 2026",
-    team: "Swapnita, Shifa, Me",
+    contribution: "Fine-tuned OpenCLIP and built the manga panel retrieval.",
     skills: [
       "Panel Detection",
       "YOLOv8",
@@ -236,7 +237,7 @@ export const projectItems: ProjectItem[] = [
     hue: 320,
     role: "ML Engineer",
     timeline: "2026",
-    team: "Personal project",
+    contribution: "Built the pose-based dance classifier end to end.",
     skills: ["MediaPipe", "Pose Estimation", "Keras", "Real-Time Classification"],
     overviewTitle: "Real-time dance-form recognition from pose data",
     overview:
@@ -257,7 +258,7 @@ export const projectItems: ProjectItem[] = [
     hue: 12,
     role: "ML Engineer",
     timeline: "2026",
-    team: "Personal project",
+    contribution: "Built the brain imaging classification pipeline end to end.",
     skills: [
       "Medical Imaging",
       "Classification",
@@ -284,7 +285,7 @@ export const projectItems: ProjectItem[] = [
     hue: 25,
     role: "ML Engineer",
     timeline: "2026",
-    team: "Personal project",
+    contribution: "Built the sentiment analysis and ML baselines for market prediction.",
     skills: ["Sentiment Analysis", "Time Series", "NLP", "Market Baselines"],
     overviewTitle: "Twitter sentiment meets market movement prediction",
     overview:
@@ -305,7 +306,7 @@ export const projectItems: ProjectItem[] = [
     hue: 210,
     role: "Backend Engineer",
     timeline: "2026",
-    team: "Personal project",
+    contribution: "Built the AWS Kinesis pipeline for streaming and analyzing weather data.",
     skills: ["AWS Kinesis", "Stream Processing", "Data Pipelines", "Visualization"],
     overviewTitle: "Production-ready weather data streaming and analysis",
     overview:

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import PageLayout from "../components/PageLayout";
 import ProjectCaseStudy from "../components/ProjectCaseStudy";
@@ -9,78 +9,55 @@ import "./ProjectsPage.css";
 
 const visibleProjectItems = projectItems.filter((item) => !item.hidden);
 
-function ProjectStrip({
+function ProjectPickerItem({
   item,
   index,
-  isExpanded,
+  isActive,
   onSelect,
 }: {
   item: ProjectItem;
   index: number;
-  isExpanded: boolean;
+  isActive: boolean;
   onSelect: () => void;
 }) {
   return (
-    <div
-      role="button"
-      tabIndex={isExpanded ? -1 : 0}
-      className={`projects-strip${isExpanded ? " is-expanded" : ""}`}
-      onClick={onSelect}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onSelect();
-        }
-      }}
-      aria-expanded={isExpanded}
-      aria-label={`${item.title}, ${item.date}`}
-    >
-      <span className="projects-strip-spine" aria-hidden="true">
-        <span className="projects-strip-spine-label">{item.title}</span>
-      </span>
+    <li className={`projects-picker-item${isActive ? " is-active" : ""}`}>
+      <button
+        type="button"
+        className="projects-picker-button"
+        onClick={onSelect}
+        aria-current={isActive ? "true" : undefined}
+      >
+        <span className="projects-picker-index" aria-hidden="true">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <span className="projects-picker-title">{item.title}</span>
+        <time className="projects-picker-date" dateTime={item.date}>
+          {item.date}
+        </time>
+      </button>
 
-      <div className="projects-strip-panel" aria-hidden={!isExpanded}>
-        {isExpanded ? (
-          <div className="projects-strip-preview">
-            <span className="projects-strip-preview-title">{item.title}</span>
-            <div className="projects-strip-meta">
-              <div className="projects-strip-field">
-                <span className="projects-strip-label">Role</span>
-                <p className="projects-strip-value">{item.role}</p>
-              </div>
-              <div className="projects-strip-field">
-                <span className="projects-strip-label">Timeline</span>
-                <p className="projects-strip-value">{item.timeline}</p>
-              </div>
-              <div className="projects-strip-field">
-                <span className="projects-strip-label">Team</span>
-                <p className="projects-strip-value">{item.team}</p>
-              </div>
-              <div className="projects-strip-field">
-                <span className="projects-strip-label">Skills</span>
-                <ul className="projects-strip-skills">
-                  {item.skills.map((skill) => (
-                    <li key={skill}>{skill}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+      {isActive ? (
+        <div className="projects-picker-meta">
+          <div className="projects-picker-field">
+            <span className="projects-picker-label">Role</span>
+            <p className="projects-picker-value">{item.role}</p>
           </div>
-        ) : null}
-
-        {isExpanded ? (
-          <div className="projects-strip-body">
-            <time className="projects-strip-date" dateTime={item.date}>
-              {item.date}
-            </time>
+          <div className="projects-picker-field">
+            <span className="projects-picker-label">Contribution</span>
+            <p className="projects-picker-value">{item.contribution}</p>
           </div>
-        ) : null}
-      </div>
-
-      <span className="projects-strip-index" aria-hidden="true">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-    </div>
+          <div className="projects-picker-field">
+            <span className="projects-picker-label">Skills</span>
+            <ul className="projects-picker-skills">
+              {item.skills.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ) : null}
+    </li>
   );
 }
 
@@ -156,8 +133,8 @@ function ProjectDetail({ item }: { item: ProjectItem }) {
             <p className="projects-detail-value">{item.timeline}</p>
           </div>
           <div className="projects-detail-field">
-            <span className="projects-detail-label">Team</span>
-            <p className="projects-detail-value">{item.team}</p>
+            <span className="projects-detail-label">Contribution</span>
+            <p className="projects-detail-value">{item.contribution}</p>
           </div>
           <div className="projects-detail-field">
             <span className="projects-detail-label">Skills</span>
@@ -187,6 +164,11 @@ export default function ProjectsPage() {
   });
   const activeItem =
     visibleProjectItems.find((item) => item.id === activeId) ?? visibleProjectItems[0];
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    contentRef.current?.scrollTo({ top: 0 });
+  }, [activeId]);
 
   useEffect(() => {
     const fromHash = resolveProjectIdFromHash(location.hash);
@@ -205,26 +187,6 @@ export default function ProjectsPage() {
     window.history.replaceState(null, "", `#${id}`);
   };
 
-  const stripColumns = useMemo(
-    () =>
-      visibleProjectItems
-        .map((item) =>
-          item.id === activeId ? "minmax(150px, 3fr)" : "minmax(44px, 0.45fr)",
-        )
-        .join(" "),
-    [activeId],
-  );
-
-  const stripRows = useMemo(
-    () =>
-      visibleProjectItems
-        .map((item) =>
-          item.id === activeId ? "minmax(140px, 1fr)" : "minmax(52px, auto)",
-        )
-        .join(" "),
-    [activeId],
-  );
-
   return (
     <PageLayout className="page page-projects">
       <div className="projects-page">
@@ -237,57 +199,55 @@ export default function ProjectsPage() {
         </header>
 
         <div className="projects-main">
-          <p className="projects-intro-lead">
-            Building, learning, and figuring out as I go.
-          </p>
+          <aside className="projects-sidebar">
+            <p className="projects-intro-lead">
+              Building, learning, and figuring out as I go.
+            </p>
 
-          <div className={`projects-mobile-picker${mobilePickerOpen ? " is-open" : ""}`}>
-            <button
-              type="button"
-              className="projects-mobile-picker-toggle"
-              aria-expanded={mobilePickerOpen}
-              aria-controls="projects-mobile-picker-list"
-              onClick={() => setMobilePickerOpen((open) => !open)}
-            >
-              <span className="projects-mobile-picker-label">View</span>
-              <span className="projects-mobile-picker-title">{activeItem?.title}</span>
-            </button>
+            <nav className="projects-picker" aria-label="Projects">
+              <ul className="projects-picker-list">
+                {visibleProjectItems.map((item, index) => (
+                  <ProjectPickerItem
+                    key={item.id}
+                    item={item}
+                    index={index}
+                    isActive={activeId === item.id}
+                    onSelect={() => selectProject(item.id)}
+                  />
+                ))}
+              </ul>
+            </nav>
+          </aside>
 
-            <div id="projects-mobile-picker-list" className="projects-mobile-picker-menu">
-              {visibleProjectItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`projects-mobile-picker-option${item.id === activeId ? " is-active" : ""}`}
-                  onClick={() => selectProject(item.id)}
-                >
-                  {item.title}
-                </button>
-              ))}
+          <div className="projects-content" ref={contentRef}>
+            <div className={`projects-mobile-picker${mobilePickerOpen ? " is-open" : ""}`}>
+              <button
+                type="button"
+                className="projects-mobile-picker-toggle"
+                aria-expanded={mobilePickerOpen}
+                aria-controls="projects-mobile-picker-list"
+                onClick={() => setMobilePickerOpen((open) => !open)}
+              >
+                <span className="projects-mobile-picker-label">View</span>
+                <span className="projects-mobile-picker-title">{activeItem?.title}</span>
+              </button>
+
+              <div id="projects-mobile-picker-list" className="projects-mobile-picker-menu">
+                {visibleProjectItems.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`projects-mobile-picker-option${item.id === activeId ? " is-active" : ""}`}
+                    onClick={() => selectProject(item.id)}
+                  >
+                    {item.title}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div
-            className="projects-accordion"
-            style={
-              {
-                "--strip-columns": stripColumns,
-                "--strip-rows": stripRows,
-              } as React.CSSProperties
-            }
-          >
-            {visibleProjectItems.map((item, index) => (
-              <ProjectStrip
-                key={item.id}
-                item={item}
-                index={index}
-                isExpanded={activeId === item.id}
-                onSelect={() => selectProject(item.id)}
-              />
-            ))}
+            {activeItem ? <ProjectDetail key={activeItem.id} item={activeItem} /> : null}
           </div>
-
-          {activeItem ? <ProjectDetail key={activeItem.id} item={activeItem} /> : null}
         </div>
       </div>
     </PageLayout>

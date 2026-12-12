@@ -8,7 +8,8 @@ export type DesignItem = {
   hue: number;
   role: string;
   timeline: string;
-  team: string;
+  /** One short line on what I personally designed. */
+  contribution: string;
   skills: string[];
   overviewTitle: string;
   overview: string;
@@ -30,7 +31,7 @@ export const designItems: DesignItem[] = [
     hue: 38,
     role: "Product Designer",
     timeline: "2025 to 2026",
-    team: "Santhi, Afaan, Mohneet, Me",
+    contribution: "Redesigned the dashboard around one score and the evidence behind it.",
     skills: [
       "Behavioral Data Visualization",
       "Dashboard Information Density",
@@ -55,7 +56,7 @@ export const designItems: DesignItem[] = [
     hue: 168,
     role: "Product Designer",
     timeline: "2025",
-    team: "Nithin, Shifa, Swapnita, Me",
+    contribution: "Designed the plain-language chat and voice flows, in English and Spanish.",
     skills: [
       "Accessibility First Design",
       "AI Assisted Interaction Design",
@@ -78,7 +79,7 @@ export const designItems: DesignItem[] = [
     hue: 280,
     role: "Web Designer",
     timeline: "2024",
-    team: "AdVantage founding team",
+    contribution: "Designed the marketing site for students and communities.",
     skills: [
       "Social Interaction Design",
       "Emotional Design",
@@ -98,7 +99,7 @@ export const designItems: DesignItem[] = [
     hue: 210,
     role: "Product Designer",
     timeline: "2024 to 2025",
-    team: "Student communities pilot group",
+    contribution: "Designed the role-based MVP: dashboards, events, forums, and profiles.",
     skills: [
       "Community Management Systems",
       "Role Based Experience Design",
@@ -120,7 +121,7 @@ export const designItems: DesignItem[] = [
     hue: 12,
     role: "Product Designer",
     timeline: "2022",
-    team: "NFC, mobile product team",
+    contribution: "Designed the mobile ticketing app that replaced the legacy desktop tracker.",
     skills: [
       "Mobile First Design",
       "Workflow Simplification",
@@ -143,7 +144,7 @@ export const designItems: DesignItem[] = [
     hue: 195,
     role: "UI UX Designer",
     timeline: "2022",
-    team: "UI UX team",
+    contribution: "Designed the company website: services, products, and contact.",
     skills: [
       "Information Architecture",
       "Visual Hierarchy",
@@ -166,7 +167,7 @@ export const designItems: DesignItem[] = [
     hue: 330,
     role: "UI UX Designer",
     timeline: "2022",
-    team: "UI UX team",
+    contribution: "Designed the PULSE marketing pages for desktop and mobile.",
     skills: [
       "Marketing Website Design",
       "Service Oriented Navigation",

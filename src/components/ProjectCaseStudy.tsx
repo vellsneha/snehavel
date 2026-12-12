@@ -317,8 +317,8 @@ export default function ProjectCaseStudy({ item }: { item: ProjectItem }) {
           <p className="case-study-meta-value">{item.timeline}</p>
         </div>
         <div className="case-study-meta-field">
-          <span className="case-study-meta-label">Team</span>
-          <p className="case-study-meta-value">{item.team}</p>
+          <span className="case-study-meta-label">Contribution</span>
+          <p className="case-study-meta-value">{item.contribution}</p>
         </div>
         <div className="case-study-meta-field">
           <span className="case-study-meta-label">Skills</span>

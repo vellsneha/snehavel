@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import PageLayout from "../components/PageLayout";
 import NdaGate from "../components/NdaGate";
@@ -43,74 +43,55 @@ function DesignPlaceholderFrame({
   );
 }
 
-function DesignStrip({
+function DesignPickerItem({
   item,
   index,
-  isExpanded,
+  isActive,
   onSelect,
 }: {
   item: DesignItem;
   index: number;
-  isExpanded: boolean;
+  isActive: boolean;
   onSelect: () => void;
 }) {
   return (
-    <div
-      role="button"
-      tabIndex={isExpanded ? -1 : 0}
-      className={`designs-strip${isExpanded ? " is-expanded" : ""}`}
-      onClick={onSelect}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onSelect();
-        }
-      }}
-      aria-expanded={isExpanded}
-      aria-label={`${item.title}, ${item.date}${item.ndaProtected ? ", NDA protected" : ""}`}
-    >
-      <span className="designs-strip-spine" aria-hidden="true">
-        <span className="designs-strip-spine-label">{item.title}</span>
-      </span>
+    <li className={`designs-picker-item${isActive ? " is-active" : ""}`}>
+      <button
+        type="button"
+        className="designs-picker-button"
+        onClick={onSelect}
+        aria-current={isActive ? "true" : undefined}
+      >
+        <span className="designs-picker-index" aria-hidden="true">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <span className="designs-picker-title">{item.title}</span>
+        <time className="designs-picker-date" dateTime={item.date}>
+          {item.date}
+        </time>
+      </button>
 
-      <div className="designs-strip-panel" aria-hidden={!isExpanded}>
-        <div className="designs-strip-preview">
-          <span className="designs-strip-preview-title">{item.title}</span>
-          <div className="designs-strip-meta">
-            <div className="designs-strip-field">
-              <span className="designs-strip-label">Role</span>
-              <p className="designs-strip-value">{item.role}</p>
-            </div>
-            <div className="designs-strip-field">
-              <span className="designs-strip-label">Timeline</span>
-              <p className="designs-strip-value">{item.timeline}</p>
-            </div>
-            <div className="designs-strip-field">
-              <span className="designs-strip-label">Team</span>
-              <p className="designs-strip-value">{item.team}</p>
-            </div>
-            <div className="designs-strip-field">
-              <span className="designs-strip-label">Skills</span>
-              <ul className="designs-strip-skills">
-                {item.skills.map((skill) => (
-                  <li key={skill}>{skill}</li>
-                ))}
-              </ul>
-            </div>
+      {isActive ? (
+        <div className="designs-picker-meta">
+          <div className="designs-picker-field">
+            <span className="designs-picker-label">Role</span>
+            <p className="designs-picker-value">{item.role}</p>
+          </div>
+          <div className="designs-picker-field">
+            <span className="designs-picker-label">Contribution</span>
+            <p className="designs-picker-value">{item.contribution}</p>
+          </div>
+          <div className="designs-picker-field">
+            <span className="designs-picker-label">Skills</span>
+            <ul className="designs-picker-skills">
+              {item.skills.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
           </div>
         </div>
-
-        <div className="designs-strip-body">
-          <time className="designs-strip-date" dateTime={item.date}>
-            {item.date}
-          </time>
-        </div>
-      </div>
-
-      <span className="designs-strip-index" aria-hidden="true">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-    </div>
+      ) : null}
+    </li>
   );
 }
 
@@ -700,8 +681,8 @@ function DesignDetail({
           <p className="designs-detail-value">{item.timeline}</p>
         </div>
         <div className="designs-detail-field">
-          <span className="designs-detail-label">Team</span>
-          <p className="designs-detail-value">{item.team}</p>
+          <span className="designs-detail-label">Contribution</span>
+          <p className="designs-detail-value">{item.contribution}</p>
         </div>
         <div className="designs-detail-field">
           <span className="designs-detail-label">Skills</span>
@@ -773,6 +754,11 @@ export default function DesignsPage() {
   const activeItem = designItems.find((item) => item.id === activeId) ?? designItems[0];
   const activeContent = activeItem ? designContentById[activeItem.id] : undefined;
   const isCentered = Boolean(activeContent?.centered);
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    contentRef.current?.scrollTo({ top: 0 });
+  }, [activeId]);
   const { isUnlocked, unlock, error: unlockError, clearError: clearUnlockError } = useNdaAccess();
   const isActiveLocked = Boolean(activeItem?.ndaProtected && !isUnlocked);
 
@@ -789,30 +775,6 @@ export default function DesignsPage() {
     window.history.replaceState(null, "", `#${id}`);
   };
 
-  const stripColumns = useMemo(
-    () =>
-      designItems
-        .map((item) =>
-          item.id === activeId
-            ? "minmax(200px, 5fr)"
-            : "minmax(52px, 0.45fr)",
-        )
-        .join(" "),
-    [activeId],
-  );
-
-  const stripRows = useMemo(
-    () =>
-      designItems
-        .map((item) =>
-          item.id === activeId
-            ? "minmax(280px, 1fr)"
-            : "minmax(52px, auto)",
-        )
-        .join(" "),
-    [activeId],
-  );
-
   return (
     <PageLayout className="page page-designs">
       <div className="designs-page">
@@ -824,14 +786,28 @@ export default function DesignsPage() {
           <p className="designs-page-hint">interfaces, systems, and product thinking</p>
         </header>
 
-        <div className={`designs-layout${isCentered ? " designs-layout--wide" : ""}`}>
+        <div className="designs-layout">
           <aside className="designs-intro">
             <p className="designs-intro-lead">
               I enjoy planning and designing interfaces.
             </p>
+
+            <nav className="designs-picker" aria-label="Designs">
+              <ul className="designs-picker-list">
+                {designItems.map((item, index) => (
+                  <DesignPickerItem
+                    key={item.id}
+                    item={item}
+                    index={index}
+                    isActive={activeId === item.id}
+                    onSelect={() => selectDesign(item.id)}
+                  />
+                ))}
+              </ul>
+            </nav>
           </aside>
 
-          <div className="designs-main">
+          <div className="designs-main" ref={contentRef}>
             <div className={`designs-mobile-picker${mobilePickerOpen ? " is-open" : ""}`}>
               <button
                 type="button"
@@ -856,26 +832,6 @@ export default function DesignsPage() {
                   </button>
                 ))}
               </div>
-            </div>
-
-            <div
-              className="designs-accordion"
-              style={
-                {
-                  "--strip-columns": stripColumns,
-                  "--strip-rows": stripRows,
-                } as React.CSSProperties
-              }
-            >
-              {designItems.map((item, index) => (
-                <DesignStrip
-                  key={item.id}
-                  item={item}
-                  index={index}
-                  isExpanded={activeId === item.id}
-                  onSelect={() => selectDesign(item.id)}
-                />
-              ))}
             </div>
 
             {activeItem ? (
