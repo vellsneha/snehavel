@@ -140,11 +140,10 @@ export default function HomePage() {
                       I&apos;m Sneha Vellelath
                     </h1>
                     <p className="home-role">
-                      <em>building</em> ai systems
+                      <em>building</em> ai
                       <br />
                       <span className="home-role-line">
-                        <span className="home-role-with">with</span> product{" "}
-                        <em>thinking</em>
+                        <span className="home-role-with">you can</span> <em>trust</em>
                       </span>
                     </p>
 

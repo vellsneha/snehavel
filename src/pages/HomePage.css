@@ -312,7 +312,7 @@ body:has(.page-home) {
 .home-greeting {
   margin: 0 0 2px;
   font-family: "Nothing You Could Do", "Caveat", cursive;
-  font-size: 20px;
+  font-size: clamp(24px, 3.4vh, 32px);
   font-weight: 400;
   color: var(--text-muted);
   line-height: 1.5;
@@ -321,9 +321,9 @@ body:has(.page-home) {
 .home-role {
   margin: 0 0 clamp(4px, 0.5vh, 6px);
   font-family: var(--font-display);
-  font-size: clamp(20px, 2.6vh, 26px);
+  font-size: clamp(28px, 3.8vh, 38px);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.12;
   background: linear-gradient(
     135deg,
     color-mix(in srgb, var(--accent-strong) 62%, white) 0%,
@@ -1551,7 +1551,7 @@ body:has(.home-page[data-home-ratio="mobile"]) {
 
 .home-page[data-home-ratio="mobile"] .home-greeting {
   margin-bottom: 6px;
-  font-size: 18px;
+  font-size: 22px;
   line-height: 1.35;
 }
 
@@ -1704,7 +1704,8 @@ body:has(.home-page[data-home-ratio="mobile"]) {
 }
 
 .home-page[data-home-ratio="desktop"] .home-role {
-  font-size: clamp(22px, 3.3vh, 34px);
+  font-size: clamp(36px, 5.6vh, 56px);
+  line-height: 1.08;
 }
 
 .home-page[data-home-ratio="desktop"] .home-bio--profile {
