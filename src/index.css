@@ -51,22 +51,22 @@
   --framer-text-muted: #808080;
   --framer-link: rgba(0, 0, 0, 0.6);
 
-  --font-display: "Tiempos", "Tiempos Text", Georgia, "Times New Roman", serif;
+  --font-display: "Figtree Variable", "Figtree", system-ui, sans-serif;
   --font-sans: "Figtree Variable", "Figtree", system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+  --font-mono: "Figtree Variable", "Figtree", system-ui, sans-serif;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
   --bg-base: #0a0a0a;
-  --text-primary: #eceef3;
-  --text-heading: #f2f4f8;
-  --text-secondary: #b4bac7;
-  --text-muted: #939aab;
-  --text-faint: #7a8294;
-  --text-subtle: #6b7385;
-  --tab-inactive: #5c6478;
+  --text-primary: #f4f6f8;
+  --text-heading: #f7f8fb;
+  --text-secondary: #d7dce6;
+  --text-muted: #c5cbd6;
+  --text-faint: #b4bbc8;
+  --text-subtle: #a8b0bf;
+  --tab-inactive: #b7becb;
 
   --accent: #97b880;
   --accent-strong: #a9c694;
@@ -81,14 +81,14 @@
   --accent-red-strong: #e84543;
 
   --surface-elevated: rgba(18, 18, 18, 0.94);
-  --card-bg: rgba(255, 255, 255, 0.05);
-  --card-bg-soft: rgba(255, 255, 255, 0.07);
+  --card-bg: rgba(255, 255, 255, 0.045);
+  --card-bg-soft: rgba(255, 255, 255, 0.06);
   --card-bg-muted: rgba(255, 255, 255, 0.03);
   --nav-bg: rgba(10, 10, 10, 0.9);
-  --nav-border: rgba(255, 255, 255, 0.06);
+  --nav-border: rgba(255, 255, 255, 0.08);
 
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --border-light: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.16);
+  --border-light: rgba(255, 255, 255, 0.22);
 
   --stripe-a: #222222;
   --stripe-b: #141414;
@@ -98,9 +98,9 @@
   --shadow-thumb: none;
 
   --pulse-color: rgba(151, 184, 128, 0.55);
-  --framer-text: #b8beca;
-  --framer-text-muted: #939aab;
-  --framer-link: rgba(236, 238, 243, 0.72);
+  --framer-text: #d5dae3;
+  --framer-text-muted: #c5cbd6;
+  --framer-link: rgba(244, 246, 248, 0.86);
 }
 
 html {
@@ -123,6 +123,13 @@ body {
 
 a {
   color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 /* Clickable elements turn accent on hover (home tabs/projects styled in HomePage.css) */
@@ -210,8 +217,20 @@ img {
   color: var(--framer-link) !important;
 }
 
-[style*="Caveat"] {
-  font-family: var(--font-display) !important;
+[data-theme="dark"] :is(
+  .projects-detail-skills li,
+  .projects-picker-skills li,
+  .designs-detail-skills li,
+  .designs-picker-skills li
+) {
+  color: var(--text-heading);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+[style*="Caveat"],
+[style*="Nothing You Could Do"] {
+  font-family: var(--font-sans) !important;
 }
 
 [style*="Inter"] {
@@ -219,8 +238,8 @@ img {
 }
 
 [style*="JetBrains"] {
-  font-family: var(--font-mono) !important;
-  --framer-font-family: var(--font-mono) !important;
+  font-family: var(--font-sans) !important;
+  --framer-font-family: var(--font-sans) !important;
 }
 
 .framer-section {

@@ -60,6 +60,15 @@ export const projects: Project[] = [
       "Production RAG platform for semantic search with grounded Q&A and evals.",
   },
   {
+    id: "openclip",
+    title: "MangaSearch",
+    projectPage: true,
+    url: "https://github.com/vellsneha",
+    tags: ["Computer Vision", "LLMs", "Research", "Multimodal"],
+    description:
+      "Fine-tuned OpenCLIP that finds manga panels by action, emotion, dialogue, or scene.",
+  },
+  {
     id: "neuradance",
     title: "NeuraDance",
     url: "https://github.com/vellsneha/vellsneha/blob/main/add-link",

@@ -36,6 +36,11 @@ const PAGE_SEO: Record<string, PageSeo> = {
     description: `Visual gallery from ${SITE_NAME}'s portfolio.`,
     path: "/gallery",
   },
+  "/places": {
+    title: `Places | ${SITE_NAME}`,
+    description: `Places ${SITE_NAME} has been, with photographs and the names of each place.`,
+    path: "/places",
+  },
   "/blogs": {
     title: `Blogs | ${SITE_NAME}`,
     description:

@@ -39,6 +39,59 @@ const skills = [
 
 const desktopHomeProjects = projects.filter((project) => !project.hidden);
 
+const desktopBio =
+  "I work on AI products end to end: the agents, the evals, the data, cloud plumbing, and the interface people use. Right now making the infrastructure resilient, and the AI can answer better.";
+
+function DesktopProjectList() {
+  return (
+    <ul className="home-open-projects">
+      {desktopHomeProjects.map((project) => {
+        const opensOnProjectsPage = Boolean(project.projectPage);
+        const content = (
+          <>
+            <p className="home-open-project-title">
+              {project.title}
+              {project.featured ? (
+                <span className="home-project-winner">
+                  <img src={starIcon} alt="" className="home-project-star" aria-hidden="true" />
+                  <em>winner</em>
+                </span>
+              ) : null}
+            </p>
+            <p className="home-open-project-desc">{project.description}</p>
+          </>
+        );
+
+        return (
+          <li key={project.id}>
+            {opensOnProjectsPage ? (
+              <Link to={`/projects#${project.id}`} className="home-open-project">
+                {content}
+              </Link>
+            ) : (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="home-open-project"
+              >
+                {content}
+              </a>
+            )}
+          </li>
+        );
+      })}
+      <li className="home-open-projects-foot">
+        <Link to="/projects">view all projects</Link>
+        {" · "}
+        <a href="https://github.com/vellsneha" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+      </li>
+    </ul>
+  );
+}
+
 export default function HomePage() {
   const [rightPanel, setRightPanel] = useState<RightPanelTab>("projects");
   const pageRef = useRef<HTMLDivElement>(null);
@@ -46,13 +99,14 @@ export default function HomePage() {
   const [homeRatio, setHomeRatio] = useState<HomeRatio>(() =>
     typeof window !== "undefined" ? homeRatioFromWidth(window.innerWidth) : "desktop",
   );
+  const ratioRef = useRef(homeRatio);
   const [visibleProjectCount, setVisibleProjectCount] = useState(desktopHomeProjects.length);
   const BLOG_LINK_VISIBLE = false;
   const PUBLICATIONS_LINK_VISIBLE = false;
 
   const visibleHomeProjects = useMemo(() => {
     // Mobile/mid scroll naturally — show every project. Desktop trims to fit.
-    if (homeRatio !== "desktop") return projects;
+    if (homeRatio !== "desktop") return desktopHomeProjects;
     return desktopHomeProjects.slice(0, visibleProjectCount);
   }, [visibleProjectCount, homeRatio]);
 
@@ -63,9 +117,13 @@ export default function HomePage() {
     const apply = (ratio: HomeRatio) => {
       setHomeRatio(ratio);
       document.documentElement.dataset.homeRatio = ratio;
+      if (ratioRef.current !== ratio) {
+        ratioRef.current = ratio;
+        setRightPanel("projects");
+      }
     };
 
-    const update = () => apply(homeRatioFromWidth(page.clientWidth));
+    const update = () => apply(homeRatioFromWidth(page.clientWidth || window.innerWidth));
     update();
 
     const observer = new ResizeObserver(update);
@@ -76,7 +134,7 @@ export default function HomePage() {
       window.removeEventListener("resize", update);
       delete document.documentElement.dataset.homeRatio;
     };
-  }, []);
+  }, [homeRatio]);
 
   // Desktop locked viewport: drop trailing projects until the list fits with no scrollbar.
   useLayoutEffect(() => {
@@ -95,12 +153,10 @@ export default function HomePage() {
       const height = panel.clientHeight;
       const width = panel.clientWidth;
       if (height <= 0) return;
-      // Width matters too — descriptions wrap and change item heights.
       if (height === lastHeight && width === lastWidth) return;
       lastHeight = height;
       lastWidth = width;
 
-      // Remount full list, then trim synchronously so ResizeObserver can't fight mid-trim.
       flushSync(() => {
         setVisibleProjectCount(desktopHomeProjects.length);
       });
@@ -116,7 +172,6 @@ export default function HomePage() {
 
     fitToPanel();
     const observer = new ResizeObserver(fitToPanel);
-    // Observe the panel (grid-sized), not the list — trimming list items must not retrigger a reset.
     observer.observe(panel);
     window.addEventListener("resize", fitToPanel);
     return () => {
@@ -124,6 +179,135 @@ export default function HomePage() {
       window.removeEventListener("resize", fitToPanel);
     };
   }, [rightPanel, homeRatio]);
+
+  useLayoutEffect(() => {
+    if (homeRatio !== "desktop") return;
+
+    const skills = document.querySelector<HTMLElement>(".home-open-skills-heading");
+    const right = document.querySelector<HTMLElement>(".home-open-right");
+    const panel = document.querySelector<HTMLElement>(".home-open-panel");
+    const frame = document.querySelector<HTMLElement>(".home-open-frame");
+    if (!skills || !right || !panel || !frame) return;
+
+    const align = () => {
+      right.style.paddingTop = "0px";
+      const delta = skills.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+      right.style.paddingTop = `${Math.max(0, Math.round(delta))}px`;
+    };
+
+    align();
+    const observer = new ResizeObserver(align);
+    observer.observe(frame);
+    window.addEventListener("resize", align);
+    void document.fonts?.ready.then(align);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", align);
+      right.style.paddingTop = "";
+    };
+  }, [homeRatio, rightPanel]);
+
+  if (homeRatio === "desktop") {
+    return (
+      <PageLayout className="page page-home">
+        <div className="home-page home-open" ref={pageRef} data-home-ratio="desktop">
+          <span className="home-wash home-wash--green" aria-hidden="true" />
+          <span className="home-wash home-wash--red" aria-hidden="true" />
+          <div className="home-open-frame">
+            <div className="home-open-left">
+              <h1 className="home-open-kicker">I am Sneha Vellelath</h1>
+              <p className="home-open-headline">
+                <span>Building ai</span>
+                <span>infra</span>
+              </p>
+              <a
+                className="home-open-role"
+                href="https://www.nightwave.ai"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  className="home-open-role-logo"
+                  src="/nightwave-logo.png"
+                  alt=""
+                  width={20}
+                  height={18}
+                />
+                Founding engineer at Nightwave
+              </a>
+              <div className="home-open-skills">
+                <p className="home-open-skills-heading">what I like to work on</p>
+                <div className="home-skill-tags">
+                  {skills.map((skill) => (
+                    <span key={skill} className="home-skill-tag">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="home-open-links">
+                <Link to="/designs" className="home-open-link">
+                  Designs <em>for users</em>
+                </Link>
+                <Link to="/gallery" className="home-open-link">
+                  Gallery <em>of memories</em>
+                </Link>
+                <Link to="/places" className="home-open-link">
+                  Places <em>i&apos;ve been to</em>
+                </Link>
+                <div className="home-open-social home-social-row framer-section">
+                  <LayoutIsland>
+                    <Social />
+                  </LayoutIsland>
+                </div>
+              </div>
+            </div>
+
+            <div className="home-open-right">
+              <div className="home-open-panel" role="tabpanel">
+                {rightPanel === "projects" ? (
+                  <DesktopProjectList />
+                ) : (
+                  <ExperienceList items={getExperienceItems(rightPanel)} layout="split" />
+                )}
+              </div>
+              <div className="home-open-tabs" role="tablist" aria-label="Projects, experience, and community">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={rightPanel === "projects"}
+                  className={`home-open-tab${rightPanel === "projects" ? " is-active" : ""}`}
+                  onClick={() => setRightPanel("projects")}
+                >
+                  Projects
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={rightPanel === "work"}
+                  className={`home-open-tab${rightPanel === "work" ? " is-active" : ""}`}
+                  onClick={() => setRightPanel("work")}
+                >
+                  Experience
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={rightPanel === "more"}
+                  className={`home-open-tab${rightPanel === "more" ? " is-active" : ""}`}
+                  onClick={() => setRightPanel("more")}
+                >
+                  Community
+                </button>
+              </div>
+              <p className="home-open-bio">{desktopBio}</p>
+            </div>
+          </div>
+        </div>
+      </PageLayout>
+    );
+  }
 
   return (
     <PageLayout className="page page-home">
@@ -137,14 +321,11 @@ export default function HomePage() {
                 <div className="home-profile-row">
                   <div className="home-profile-text">
                     <h1 className="home-greeting">
-                      I&apos;m Sneha Vellelath
+                      I am Sneha Vellelath
                     </h1>
                     <p className="home-role">
-                      <em>building</em> ai
-                      <br />
-                      <span className="home-role-line">
-                        <span className="home-role-with">you can</span> <em>trust</em>
-                      </span>
+                      <span>Building ai</span>
+                      <span>infra</span>
                     </p>
 
                     <a
@@ -166,13 +347,11 @@ export default function HomePage() {
                     </a>
 
                     <p className="home-bio home-bio--profile">
-                      I work on AI products end to end: the agents, the evals, the data and cloud
-                      plumbing, and the interface people use. Lately I&apos;m digging into{" "}
-                      <em>the harness around the model</em>, where AI behavior really gets good.
+                      {desktopBio}
                     </p>
 
                     <div className="home-skillset home-skillset--profile">
-                      <p className="home-skillset-heading">what I bring</p>
+                      <p className="home-skillset-heading">what I like to work on</p>
                       <div className="home-skill-tags">
                         {skills.map((skill) => (
                           <span key={skill} className="home-skill-tag">
@@ -191,6 +370,11 @@ export default function HomePage() {
                       <Link to="/gallery" className="home-card home-card-banner home-card-gallery">
                         <span className="home-banner-label">
                           Gallery <em className="home-banner-label-sub">of memories</em>
+                        </span>
+                      </Link>
+                      <Link to="/places" className="home-card home-card-banner home-card-gallery">
+                        <span className="home-banner-label">
+                          Places <em className="home-banner-label-sub">i&apos;ve been to</em>
                         </span>
                       </Link>
                     </div>
@@ -236,13 +420,11 @@ export default function HomePage() {
                   <div className="home-center-zone">
                     <div className="home-center-top">
                       <p className="home-bio home-bio--center">
-                        I work on AI products end to end: the agents, the evals, the data and cloud
-                        plumbing, and the interface people use. Lately I&apos;m digging into{" "}
-                        <em>the harness around the model</em>, where AI behavior really gets good.
+                        {desktopBio}
                       </p>
 
                       <div className="home-skillset home-skillset--center">
-                        <p className="home-skillset-heading">what I bring</p>
+                        <p className="home-skillset-heading">what I like to work on</p>
                         <div className="home-skill-tags">
                           {skills.map((skill) => (
                             <span key={skill} className="home-skill-tag">
@@ -291,6 +473,11 @@ export default function HomePage() {
                         <Link to="/gallery" className="home-card home-card-banner home-card-gallery">
                           <span className="home-banner-label">
                             Gallery <em className="home-banner-label-sub">of memories</em>
+                          </span>
+                        </Link>
+                        <Link to="/places" className="home-card home-card-banner home-card-gallery">
+                          <span className="home-banner-label">
+                            Places <em className="home-banner-label-sub">i&apos;ve been to</em>
                           </span>
                         </Link>
                       </div>
@@ -384,7 +571,6 @@ export default function HomePage() {
                           view all projects
                         </Link>
                         {" · "}
-                        find more on my{" "}
                         <a
                           href="https://github.com/vellsneha"
                           target="_blank"
@@ -397,7 +583,7 @@ export default function HomePage() {
                     </li>
                   </ul>
                 ) : (
-                  <ExperienceList items={getExperienceItems(rightPanel)} />
+                  <ExperienceList items={getExperienceItems(rightPanel)} layout="split" />
                 )}
               </div>
 
@@ -412,16 +598,13 @@ export default function HomePage() {
                     Gallery <em className="home-banner-label-sub">of memories</em>
                   </span>
                 </Link>
+                <Link to="/places" className="home-card home-card-banner home-card-gallery">
+                  <span className="home-banner-label">
+                    Places <em className="home-banner-label-sub">i&apos;ve been to</em>
+                  </span>
+                </Link>
               </div>
 
-              {/* Desktop only: weather is a small footer item under the navigation cards */}
-              {homeRatio === "desktop" ? (
-                <div className="home-weather-block home-weather-block--rail">
-                  <div className="home-gif-wrap">
-                    <WeatherGif />
-                  </div>
-                </div>
-              ) : null}
             </aside>
 
             <div className="home-weather-block home-weather-block--mobile">

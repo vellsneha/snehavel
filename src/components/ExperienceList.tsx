@@ -6,6 +6,7 @@ import { useTheme } from "../context/ThemeContext";
 
 type ExperienceListProps = {
   items: ExperienceItem[];
+  layout?: "inline" | "split";
 };
 
 type OverlayState = {
@@ -54,7 +55,8 @@ function getOverlayPosition(el: HTMLElement): Omit<OverlayState, "id"> {
   };
 }
 
-export default function ExperienceList({ items }: ExperienceListProps) {
+export default function ExperienceList({ items, layout = "inline" }: ExperienceListProps) {
+  const split = layout === "split";
   const { theme } = useTheme();
   const [isMobile, setIsMobile] = useState(false);
   const [overlay, setOverlay] = useState<OverlayState | null>(null);
@@ -136,7 +138,7 @@ export default function ExperienceList({ items }: ExperienceListProps) {
 
   return (
     <>
-      <ul ref={listRef} className="experience-list">
+      <ul ref={listRef} className={`experience-list${split ? " experience-list--split" : ""}`}>
         {items.map((item) => (
           <li
             key={item.id}
@@ -168,33 +170,60 @@ export default function ExperienceList({ items }: ExperienceListProps) {
             }}
           >
             <div className="experience-summary">
-              <div className="experience-summary-main">
-                <p className="experience-heading">
-                  <span className="experience-role">{item.role}</span>
-                  <span className="experience-at">{" at\u00A0"}</span>
-                  <a
-                    href={item.companyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="experience-company-link"
-                    onClick={(event) => {
-                      if (isMobile) event.stopPropagation();
-                    }}
-                  >
-                    <span className={getLogoWrapClass(item.id)}>
-                      <img
-                        src={theme === "dark" && item.logoDark ? item.logoDark : item.logo}
-                        alt=""
-                        className="experience-logo"
-                        loading="lazy"
-                      />
-                    </span>
-                    <span className="experience-company">{item.company}</span>
-                  </a>
-                </p>
-                <time className="experience-period" dateTime={item.period}>
-                  {item.period}
-                </time>
+              <div className={`experience-summary-main${split ? " experience-summary-main--split" : ""}`}>
+                {split ? (
+                  <>
+                    <p className="experience-role">{item.role}</p>
+                    <time className="experience-period" dateTime={item.period}>
+                      {item.period}
+                    </time>
+                    <a
+                      href={item.companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="experience-company-link"
+                    >
+                      <span className={getLogoWrapClass(item.id)}>
+                        <img
+                          src={theme === "dark" && item.logoDark ? item.logoDark : item.logo}
+                          alt=""
+                          className="experience-logo"
+                          loading="lazy"
+                        />
+                      </span>
+                      <span className="experience-company">{item.company}</span>
+                    </a>
+                  </>
+                ) : (
+                  <>
+                    <p className="experience-heading">
+                      <span className="experience-role">{item.role}</span>
+                      <span className="experience-at">{" at\u00A0"}</span>
+                      <a
+                        href={item.companyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="experience-company-link"
+                        onClick={(event) => {
+                          if (isMobile) event.stopPropagation();
+                        }}
+                      >
+                        <span className={getLogoWrapClass(item.id)}>
+                          <img
+                            src={theme === "dark" && item.logoDark ? item.logoDark : item.logo}
+                            alt=""
+                            className="experience-logo"
+                            loading="lazy"
+                          />
+                        </span>
+                        <span className="experience-company">{item.company}</span>
+                      </a>
+                    </p>
+                    <time className="experience-period" dateTime={item.period}>
+                      {item.period}
+                    </time>
+                  </>
+                )}
               </div>
               {isMobile ? (
                 <span
