@@ -31,5 +31,6 @@
 
 .theme-toggle-icon {
   display: block;
-  margin-top: -1px;
+  color: inherit;
+  flex-shrink: 0;
 }

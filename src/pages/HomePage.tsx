@@ -229,10 +229,12 @@ export default function HomePage() {
               >
                 <img
                   className="home-open-role-logo"
-                  src="/nightwave-logo.png"
+                  src="/nightwave-logo.png?v=2"
                   alt=""
                   width={20}
                   height={18}
+                  decoding="async"
+                  fetchPriority="high"
                 />
                 Founding engineer at Nightwave
               </a>
@@ -336,10 +338,12 @@ export default function HomePage() {
                     >
                       <img
                         className="home-position-logo"
-                        src="/nightwave-logo.png"
+                        src="/nightwave-logo.png?v=2"
                         alt=""
                         width={20}
                         height={18}
+                        decoding="async"
+                        fetchPriority="high"
                       />
                       <span>
                         Founding engineer at <strong>Nightwave</strong>

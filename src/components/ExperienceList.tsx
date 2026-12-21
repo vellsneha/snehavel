@@ -188,7 +188,8 @@ export default function ExperienceList({ items, layout = "inline" }: ExperienceL
                           src={theme === "dark" && item.logoDark ? item.logoDark : item.logo}
                           alt=""
                           className="experience-logo"
-                          loading="lazy"
+                          loading="eager"
+                          decoding="async"
                         />
                       </span>
                       <span className="experience-company">{item.company}</span>
@@ -213,7 +214,8 @@ export default function ExperienceList({ items, layout = "inline" }: ExperienceL
                             src={theme === "dark" && item.logoDark ? item.logoDark : item.logo}
                             alt=""
                             className="experience-logo"
-                            loading="lazy"
+                            loading="eager"
+                            decoding="async"
                           />
                         </span>
                         <span className="experience-company">{item.company}</span>
