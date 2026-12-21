@@ -40,7 +40,7 @@ const skills = [
 const desktopHomeProjects = projects.filter((project) => !project.hidden);
 
 const desktopBio =
-  "I work on AI products end to end: the agents, the evals, the data, cloud plumbing, and the interface people use. Right now making the infrastructure resilient, and the AI can answer better.";
+  "I work on AI products end to end: the agents, the evals, the data, cloud plumbing, and the interface people use. Right now making the infrastructure resilient, and the AI answer better.";
 
 function DesktopProjectList() {
   return (

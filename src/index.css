@@ -107,6 +107,40 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Crossfade the whole page when switching between light and dark mode. */
+html.theme-view-transition::view-transition-old(root),
+html.theme-view-transition::view-transition-new(root),
+html.theme-view-transition::view-transition-group(root) {
+  animation-duration: 650ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Keep individual transitions from changing the new snapshot while it fades in. */
+html.theme-view-transition,
+html.theme-view-transition *,
+html.theme-view-transition *::before,
+html.theme-view-transition *::after {
+  transition: none !important;
+}
+
+/* Fallback for browsers that cannot crossfade snapshots of the page. */
+html.theme-css-transition,
+html.theme-css-transition *,
+html.theme-css-transition *::before,
+html.theme-css-transition *::after {
+  transition-property: color, background-color, background-image, border-color, outline-color, fill, stroke, box-shadow, opacity, text-decoration-color, -webkit-text-fill-color !important;
+  transition-duration: 550ms !important;
+  transition-timing-function: ease-in-out !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-view-transition::view-transition-old(root),
+  html.theme-view-transition::view-transition-new(root),
+  html.theme-view-transition::view-transition-group(root) {
+    animation: none;
+  }
+}
+
 body {
   margin: 0;
   min-height: 100vh;

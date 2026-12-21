@@ -95,14 +95,6 @@ export const galleryItems: GalleryItem[] = [
     hue: 210,
   },
   {
-    id: "edam-workshop",
-    title: "UI/UX Workshop",
-    meta: "e-DAM",
-    image: edamWorkshopImage,
-    aspectRatio: 1206 / 1159,
-    hue: 280,
-  },
-  {
     id: "edam-team",
     title: "e-DAM Team",
     meta: "e-DAM",
@@ -125,5 +117,13 @@ export const galleryItems: GalleryItem[] = [
     image: advantageSuzukiImage,
     aspectRatio: 1600 / 1200,
     hue: 145,
+  },
+  {
+    id: "edam-workshop",
+    title: "UI/UX Workshop",
+    meta: "e-DAM",
+    image: edamWorkshopImage,
+    aspectRatio: 1206 / 1159,
+    hue: 280,
   },
 ];

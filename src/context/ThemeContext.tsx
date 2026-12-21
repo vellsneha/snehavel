@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 
 export type Theme = "light" | "dark";
 
@@ -16,7 +17,18 @@ type ThemeContextValue = {
   toggleTheme: () => void;
 };
 
+type ViewTransition = {
+  finished: Promise<void>;
+};
+
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (update: () => void) => ViewTransition;
+};
+
 const ThemeContext = createContext<ThemeContextValue | null>(null);
+
+const CSS_TRANSITION_MS = 550;
+let viewTransitionCount = 0;
 
 function getInitialTheme(): Theme {
   if (typeof window === "undefined") return "light";
@@ -27,22 +39,74 @@ function getInitialTheme(): Theme {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
+function writeThemeAttribute(theme: Theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.style.colorScheme = theme;
+  localStorage.setItem("theme", theme);
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(getInitialTheme);
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    document.documentElement.style.colorScheme = theme;
-    localStorage.setItem("theme", theme);
+    writeThemeAttribute(theme);
   }, [theme]);
 
-  const setTheme = useCallback((next: Theme) => {
-    setThemeState(next);
+  const applyTheme = useCallback((next: Theme) => {
+    const root = document.documentElement;
+    const update = () => {
+      // Render React changes, including theme-specific logos, before the new snapshot.
+      flushSync(() => {
+        setThemeState(next);
+      });
+      writeThemeAttribute(next);
+    };
+
+    if (root.getAttribute("data-theme") === next) {
+      update();
+      return;
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      update();
+      return;
+    }
+
+    const doc = document as ViewTransitionDocument;
+    if (typeof doc.startViewTransition === "function") {
+      root.classList.add("theme-view-transition");
+      viewTransitionCount += 1;
+      const transition = doc.startViewTransition(update);
+      const clear = () => {
+        viewTransitionCount -= 1;
+        if (viewTransitionCount <= 0) {
+          viewTransitionCount = 0;
+          root.classList.remove("theme-view-transition");
+        }
+      };
+      transition.finished.then(clear, clear);
+      return;
+    }
+
+    // Browsers without view transitions still ease colors, borders, and shadows.
+    root.classList.add("theme-css-transition");
+    update();
+    window.setTimeout(() => {
+      root.classList.remove("theme-css-transition");
+    }, CSS_TRANSITION_MS + 50);
   }, []);
 
+  const setTheme = useCallback(
+    (next: Theme) => {
+      applyTheme(next);
+    },
+    [applyTheme],
+  );
+
   const toggleTheme = useCallback(() => {
-    setThemeState((current) => (current === "light" ? "dark" : "light"));
-  }, []);
+    const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    applyTheme(current === "light" ? "dark" : "light");
+  }, [applyTheme]);
 
   const value = useMemo(
     () => ({ theme, setTheme, toggleTheme }),
