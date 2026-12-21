@@ -237,7 +237,7 @@ export default function HomePage() {
                 Founding engineer at Nightwave
               </a>
               <div className="home-open-skills">
-                <p className="home-open-skills-heading">what I like to work on</p>
+                <p className="home-open-skills-heading">I like to work on</p>
                 <div className="home-skill-tags">
                   {skills.map((skill) => (
                     <span key={skill} className="home-skill-tag">
@@ -351,7 +351,7 @@ export default function HomePage() {
                     </p>
 
                     <div className="home-skillset home-skillset--profile">
-                      <p className="home-skillset-heading">what I like to work on</p>
+                      <p className="home-skillset-heading">I like to work on</p>
                       <div className="home-skill-tags">
                         {skills.map((skill) => (
                           <span key={skill} className="home-skill-tag">
@@ -424,7 +424,7 @@ export default function HomePage() {
                       </p>
 
                       <div className="home-skillset home-skillset--center">
-                        <p className="home-skillset-heading">what I like to work on</p>
+                        <p className="home-skillset-heading">I like to work on</p>
                         <div className="home-skill-tags">
                           {skills.map((skill) => (
                             <span key={skill} className="home-skill-tag">
