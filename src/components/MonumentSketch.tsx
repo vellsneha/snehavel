@@ -77,7 +77,7 @@ export default function MonumentSketch() {
         {ready ? <SketchWeather code={weatherCode} isDay={isDay} /> : null}
       </svg>
       <figcaption className="monument-sketch-caption">
-        {sketch.name} <em>current home</em>
+        {sketch.name} <em>current loc</em>
         <span className="monument-sketch-weather">{time}</span>
         {ready ? (
           <span className="monument-sketch-weather">
