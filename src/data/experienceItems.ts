@@ -14,6 +14,17 @@ export type ExperienceItem = {
 
 export const experienceItems: ExperienceItem[] = [
   {
+    id: "nightwave",
+    category: "work",
+    period: "2026 - Present",
+    role: "Founding Engineer",
+    company: "Nightwave",
+    companyUrl: "https://www.nightwave.ai",
+    logo: withBase("nightwave-logo.png?v=2"),
+    description:
+      "Building the core of Nightwave's investigative AI: the agent harness, tools, evals, and data pipelines that turn messy case evidence into answers. My focus is on making those answers reliable, traceable, and easy for investigators to verify.",
+  },
+  {
     id: "xfoundry-video",
     category: "more",
     period: "2025 - 2026",
@@ -23,6 +34,51 @@ export const experienceItems: ExperienceItem[] = [
     logo: withBase("logos/xfoundry.png?v=2"),
     description:
       "xFoundry is all about transforming colleges into solution engines for real world challenges, and being part of that is really cool. My work has been on the content side, editing raw footage with AI at every step of the process, cuts, stabilization, color grading, motion graphics, all of it.",
+  },
+  {
+    id: "umd-research",
+    category: "work",
+    period: "2024",
+    role: "Research Assistant",
+    company: "Department of Mathematics at UMD",
+    companyUrl: "https://sites.google.com/prod/view/haizhaoyang/group?authuser=0",
+    logo: withBase("logos/umd.png"),
+    logoDark: withBase("logos/umd white logo.png?v=2"),
+    description:
+      "A short exploration into Numerical Methods. Really interesting to see ML being used in a mathematical context, a FEX system that regenerates mathematical equations from data, pretty cool stuff. Learned a lot in just 3 months under Prof. Haizhao Yang.",
+  },
+  {
+    id: "venkys",
+    category: "work",
+    period: "2023 - 2024",
+    role: "Software Engineer Intern",
+    company: "Venkys.io (now ZenV Academy)",
+    companyUrl: "https://www.linkedin.com/company/venkysio/",
+    logo: withBase("logos/venkys.png"),
+    description:
+      "This internship had everything, coding, managing, and a whole lot of creative thinking. Worked on CI/CD pipelines, developed an in-website code editor, and also co-authored a DSA for Beginners book with my mentor.",
+  },
+  {
+    id: "advantage",
+    category: "work",
+    period: "2023 - 2024",
+    role: "Product Director",
+    company: "AdVantage Ecosystem",
+    companyUrl: "https://www.linkedin.com/company/advantagecommunity/",
+    logo: withBase("logos/advantage.png"),
+    description:
+      "Driven by the most basic human need, working with people you vibe with. The goal was to make education more engaging, inclusive, and practical. Designing the product, turning ideas into execution, taking on operational duties, all of it gave me a new perspective.",
+  },
+  {
+    id: "nfc",
+    category: "work",
+    period: "2022",
+    role: "Software Engineer Intern",
+    company: "NFC USA Solutions",
+    companyUrl: "https://www.linkedin.com/company/nfc-solutions-usa/",
+    logo: withBase("logos/nfc.png"),
+    description:
+      "This is where I finally understood what software engineers are actually doing behind their screens all day. Got to design product pages, test the website, sit through endless tiny fixes, and somehow ended up really enjoying the whole Design × Development side of things.",
   },
   {
     id: "tltc-math-coach",
@@ -49,18 +105,6 @@ export const experienceItems: ExperienceItem[] = [
       "Never thought I'd enjoy teaching this much. Working with undergrad students, their drive to learn kept me just as motivated. Math works differently for everyone, so figuring out how to explain it in a way that made sense to each person was the real challenge.",
   },
   {
-    id: "umd-research",
-    category: "work",
-    period: "2024",
-    role: "Research Assistant",
-    company: "Department of Mathematics at UMD",
-    companyUrl: "https://sites.google.com/prod/view/haizhaoyang/group?authuser=0",
-    logo: withBase("logos/umd.png"),
-    logoDark: withBase("logos/umd white logo.png?v=2"),
-    description:
-      "A short exploration into Numerical Methods. Really interesting to see ML being used in a mathematical context, a FEX system that regenerates mathematical equations from data, pretty cool stuff. Learned a lot in just 3 months under Prof. Haizhao Yang.",
-  },
-  {
     id: "umd-grad",
     category: "work",
     period: "2024 - 2026",
@@ -81,28 +125,6 @@ export const experienceItems: ExperienceItem[] = [
     logo: withBase("logos/frosthacks.png"),
     description:
       "We just wanted to do something memorable before graduating, and this ended up being exactly that. What started as a plan for 150 participants quickly scaled to 300, and suddenly it was very real.",
-  },
-  {
-    id: "venkys",
-    category: "work",
-    period: "2023 - 2024",
-    role: "Software Engineer Intern",
-    company: "Venkys.io (now ZenV Academy)",
-    companyUrl: "https://www.linkedin.com/company/venkysio/",
-    logo: withBase("logos/venkys.png"),
-    description:
-      "This internship had everything, coding, managing, and a whole lot of creative thinking. Worked on CI/CD pipelines, developed an in-website code editor, and also co-authored a DSA for Beginners book with my mentor.",
-  },
-  {
-    id: "advantage",
-    category: "work",
-    period: "2023 - 2024",
-    role: "Product Director",
-    company: "AdVantage Ecosystem",
-    companyUrl: "https://www.linkedin.com/company/advantagecommunity/",
-    logo: withBase("logos/advantage.png"),
-    description:
-      "Driven by the most basic human need, working with people you vibe with. The goal was to make education more engaging, inclusive, and practical. Designing the product, turning ideas into execution, taking on operational duties, all of it gave me a new perspective.",
   },
   {
     id: "tedx",
@@ -128,17 +150,6 @@ export const experienceItems: ExperienceItem[] = [
       "Brought the campus developer community together through events, workshops, and collabs, making Google Developer Groups resources more accessible and approachable for students.",
   },
   {
-    id: "nfc",
-    category: "work",
-    period: "2022",
-    role: "Software Engineer Intern",
-    company: "NFC USA Solutions",
-    companyUrl: "https://www.linkedin.com/company/nfc-solutions-usa/",
-    logo: withBase("logos/nfc.png"),
-    description:
-      "This is where I finally understood what software engineers are actually doing behind their screens all day. Got to design product pages, test the website, sit through endless tiny fixes, and somehow ended up really enjoying the whole Design × Development side of things.",
-  },
-  {
     id: "edam",
     category: "more",
     period: "2021 - 2023",
@@ -152,6 +163,7 @@ export const experienceItems: ExperienceItem[] = [
 ];
 
 const WORK_TAB_IDS = new Set([
+  "nightwave",
   "tltc-math-coach",
   "aap-math-tutor",
   "umd-research",
