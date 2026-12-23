@@ -31,20 +31,20 @@ export const galleryItems: GalleryItem[] = [
     hue: 198,
   },
   {
-    id: "tedx",
-    title: "TEDx IARE",
-    meta: "Nature vs Nurture",
-    image: tedxImage,
-    aspectRatio: 1600 / 1200,
-    hue: 12,
-  },
-  {
     id: "smith-foodbank",
     title: "Smith × Capital Area Food Bank Hackathon",
     meta: "FeedForward · Runner-up · Aug 2025",
     image: smithFoodBankImage,
     aspectRatio: 4000 / 6000,
     hue: 168,
+  },
+  {
+    id: "tedx",
+    title: "TEDx IARE",
+    meta: "Nature vs Nurture",
+    image: tedxImage,
+    aspectRatio: 1600 / 1200,
+    hue: 12,
   },
   {
     id: "feedforward-bank",
@@ -95,6 +95,14 @@ export const galleryItems: GalleryItem[] = [
     hue: 210,
   },
   {
+    id: "advantage-suzuki",
+    title: "AdVantage Showcase at IITH",
+    meta: "Suzuki Innovation Center",
+    image: advantageSuzukiImage,
+    aspectRatio: 1600 / 1200,
+    hue: 145,
+  },
+  {
     id: "edam-team",
     title: "e-DAM Team",
     meta: "e-DAM",
@@ -108,14 +116,6 @@ export const galleryItems: GalleryItem[] = [
     image: suzukiImage,
     meta: "AdVantage · Suzuki · IIM",
     aspectRatio: 1536 / 2048,
-    hue: 145,
-  },
-  {
-    id: "advantage-suzuki",
-    title: "AdVantage Showcase at IITH",
-    meta: "Suzuki Innovation Center",
-    image: advantageSuzukiImage,
-    aspectRatio: 1600 / 1200,
     hue: 145,
   },
   {

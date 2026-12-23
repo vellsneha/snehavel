@@ -8,6 +8,7 @@ import PageLayout from "../components/PageLayout";
 import { projects } from "../data/projects";
 import { learningTimeline } from "../data/learningTimeline";
 import LearningVideo from "../components/LearningVideo";
+import MonumentSketch from "../components/MonumentSketch";
 import ExperienceList from "../components/ExperienceList";
 import { getExperienceItems } from "../data/experienceItems";
 import { Social } from "../framer-components";
@@ -248,6 +249,7 @@ export default function HomePage() {
                   ))}
                 </div>
               </div>
+              <MonumentSketch />
               <div className="home-open-links">
                 <Link to="/designs" className="home-open-link">
                   Designs <em>for users</em>
