@@ -54,16 +54,22 @@ export default function MonumentSketch() {
         {sketch.strokes.map((stroke) => {
           const long = typeof stroke !== "string";
           const d = typeof stroke === "string" ? stroke : stroke.d;
-          // The pen sweeps left to right, so a stroke starts when the sweep reaches it.
-          const x = Number(d.slice(1).split(" ")[0]);
+          // One pen position sweeps left to right. A stroke starts when the pen reaches it,
+          // and ground lines travel with the pen, so nothing gets drawn ahead of the rest.
+          const numbers = d.match(/-?[\d.]+/g)!.map(Number);
+          const startX = numbers[0];
+          const endX = numbers[numbers.length - 2];
+          const delay = 0.1 + (startX / 900) * SWEEP_SECONDS;
+          const duration = long ? ((endX - startX) / 900) * SWEEP_SECONDS : 0.6;
           return (
             <path
               key={d}
               d={d}
               pathLength={1}
               style={{
-                animationDelay: `${long ? 0.1 : 0.1 + (x / 900) * SWEEP_SECONDS}s`,
-                animationDuration: long ? `${SWEEP_SECONDS}s` : "0.6s",
+                animationDelay: `${delay}s`,
+                animationDuration: `${duration}s`,
+                animationTimingFunction: long ? "linear" : undefined,
               }}
             />
           );

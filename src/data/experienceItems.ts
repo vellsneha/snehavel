@@ -82,7 +82,7 @@ export const experienceItems: ExperienceItem[] = [
   },
   {
     id: "tltc-math-coach",
-    category: "work",
+    category: "more",
     period: "2025 - 2026",
     role: "Math Coach",
     company: "TLTC's Math Success Program at UMD",
@@ -94,7 +94,7 @@ export const experienceItems: ExperienceItem[] = [
   },
   {
     id: "aap-math-tutor",
-    category: "work",
+    category: "more",
     period: "2025",
     role: "Math Tutor",
     company: "Academic Achievement Programs at UMD",
@@ -164,8 +164,6 @@ export const experienceItems: ExperienceItem[] = [
 
 const WORK_TAB_IDS = new Set([
   "nightwave",
-  "tltc-math-coach",
-  "aap-math-tutor",
   "umd-research",
   "venkys",
   "advantage",
@@ -173,6 +171,8 @@ const WORK_TAB_IDS = new Set([
 ]);
 
 const MORE_TAB_IDS = new Set([
+  "aap-math-tutor",
+  "tltc-math-coach",
   "xfoundry-video",
   "frosthacks",
   "tedx",
